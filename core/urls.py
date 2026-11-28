@@ -26,5 +26,4 @@ urlpatterns = [
     path('teste/', pagina_teste),
     path('login/', include('login.urls')),                  
     path('gestao/', include('gestao.urls')),
-    path('auth/', include('usuarios.urls'))
 ]
