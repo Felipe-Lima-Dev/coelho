@@ -16,15 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from gestao.views import login_view  # <--- Importa a view de login
 from django.http import HttpResponse
 
 def pagina_teste(request):
     return HttpResponse("Ambiente Django ativo!")
 
 urlpatterns = [
-    path('', login_view, name='login'),                  
     path('admin/', admin.site.urls),
     path('teste/', pagina_teste),
+    path('login/', include('login.urls')),                  
     path('gestao/', include('gestao.urls')),
 ]

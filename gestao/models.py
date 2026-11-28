@@ -1,8 +1,5 @@
 from django.db import models
 
-# Create your models here.
-from django.db import models
-
 class Viagem(models.Model):
     # Campos do 'novaviagem.html'
     nome = models.CharField(max_length=100)

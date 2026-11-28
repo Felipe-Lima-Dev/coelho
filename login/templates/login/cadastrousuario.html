@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoCheck - Cadastro</title>
+    <link rel="stylesheet" href="{% static 'css/stylelogin.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="form-card">
+        <h2>Criar usuário</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-field">
+                <label for="name">Digite o seu nome completo</label>
+                <input id="name" name="nome" type="text" placeholder="Nome completo" required>
+            </div>
+            <div class="form-2parts">
+                <div class="form-field">
+                    <label for="id">Digite o seu documento de identificação (CPF se for brasileiro)</label>
+                    <input id="id" name="documento" type="text" placeholder="Documento de identificação" required>
+                </div>
+                <div class="form-field">
+                    <label for="nacao">Digite sua nacionalidade</label>
+                    <input id="nacao" name="nacionalidade" type="text" placeholder="País" required>
+                </div>
+            </div>
+            <div class="form-2parts">
+                <div class="form-field">
+                    <label for="cellcont">Digite seu telefone de contato</label>
+                    <input id="cellcont" name="telefone" type="text" placeholder="Ex: (00)00000-0000" required>
+                </div>
+                <div class="form-field">
+                    <label for="born">Digite sua data de nascimento</label>
+                    <input id="born" name="data_nascimento" type="date" required>
+                </div>
+            </div>
+            <div class="form-2parts">
+                <div class="form-field">
+                    <label for="nameeme">Digite o nome do contato de emergência</label>
+                    <input id="nameeme" name="nome_emergencia" type="text" placeholder="Nome do contato de emergência" required>
+                </div>
+                <div class="form-field">
+                    <label for="celleme">Digite o contato de emergência</label>
+                    <input id="celleme" name="telefone_emergencia" type="text" placeholder="Ex: (00)00000-0000" required>
+                </div>
+            </div>
+            <div class="form-2parts">
+                <div class="form-field">
+                    <label for="senha">Crie uma senha</label>
+                    <input id="senha" name="senha" type="password" placeholder="Senha" required>
+                    <label for="mostrasenha">Mostrar senha <input id="mostrasenha" name="mostrasenha" type="checkbox" style="margin-bottom: 20px"></label>
+                </div>
+                <div class="form-field">
+                    <label for="confsenha">Confirme sua senha</label>
+                    <input id="confsenha" name="confirmar_senha" type="password" placeholder="Confirme sua senha" required>
+                    <label for="mostraconfsenha">Mostrar senha <input id="mostraconfsenha" name="mostraconfsenha" type="checkbox" style="margin-bottom: 20px"></label>
+                </div>
+            </div>
+            <button type="submit">Cadastrar Passageiro</button>
+            <a href="{% url 'login' %}" class="button">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>
