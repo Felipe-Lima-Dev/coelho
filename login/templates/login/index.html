@@ -16,12 +16,12 @@
             {% csrf_token %}
                 <div class="log-field">
                     <label for="user">Digite o nome de usuário</label>
-                    <input id="user" type="text" placeholder="Nome de usuário" required>
+                    <input id="user" type="text" name="nome" placeholder="Nome de usuário" required>
                 </div>
 
                 <div class="log-field">
                     <label for="senha">Digite a sua senha</label>
-                    <input id="senha" type="password" placeholder="Senha" required>
+                    <input id="senha" type="password" name="senha" placeholder="Senha" required>
                 </div>
                 <div class="button-log">
                     <button type="submit">Entrar</button>
