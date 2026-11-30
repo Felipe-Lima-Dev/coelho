@@ -13,6 +13,5 @@ urlpatterns = [
     path('viagem/<int:viagem_id>/passageiro/novo/', views.novo_passageiro, name='novo_passageiro'),
     path('viagem/<int:viagem_id>/passageiro/vincular/<int:passageiro_id>/', views.vinculo_passageiro, name='vinculo_passageiro'),
     path('passageiro/<int:passageiro_id>/', views.detalhes_passageiro, name='detalhes_passageiro'),
-    path('passageiro/<int:passageiro_id>/editar/', views.editar_passageiro, name='editar_passageiro'),
     path('passageiro/<int:passageiro_id>/delete/', views.delete_passageiro, name='delete_passageiro'),
 ]

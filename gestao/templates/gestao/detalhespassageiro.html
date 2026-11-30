@@ -6,21 +6,27 @@
 
 {% block content %}
 <div class="det-card">
-    <h2>{{ passageiro.nome }}</h2>
+    <h2>{{ passageiro.passageiro.nomefull }}</h2>
     <div class="form-field">
-        <p><strong>Documento:</strong> {{ passageiro.documento }}</p>
-        <p><strong>Nacionalidade:</strong> {{ passageiro.nacionalidade }}</p>
-        <p><strong>Telefone:</strong> {{ passageiro.telefone }}</p>
-        <p><strong>Data de Nascimento:</strong> {{ passageiro.data_nascimento }}</p>
-        <p><strong>Nome do Contato de Emergência:</strong> {{ passageiro.nome_emergencia}}</p>
-        <p><strong>Telefone de Emergência:</strong> {{ passageiro.telefone_emergencia }}</p>
+        <p><strong>Documento:</strong> {{ passageiro.passageiro.documento }}</p>
+        <p><strong>Nacionalidade:</strong> {{ passageiro.passageiro.nacionalidade }}</p>
+        <p><strong>Telefone:</strong> {{ passageiro.passageiro.telefone }}</p>
+        <p><strong>Data de Nascimento:</strong> {{ passageiro.passageiro.data_nascimento }}</p>
+        <p><strong>Nome do Contato de Emergência:</strong> {{ passageiro.passageiro.nome_emergencia}}</p>
+        <p><strong>Telefone de Emergência:</strong> {{ passageiro.passageiro.telefone_emergencia }}</p>
         <p><strong>Viagem:</strong> {{ passageiro.viagem.nome }}</p>
     </div>
 
-    <div class="form-buttons" style="margin-top: 20px;">
-        <a href="{% url 'detalhes_viagem' passageiro.viagem.id %}" class="button buttonvolta">Voltar</a>
-        <a href="{% url 'editar_passageiro' passageiro.id %}" class="button buttonvolta">Editar</a>
-        <a href="{% url 'delete_passageiro' passageiro.id %}" class="button">Excluir</a>
-    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <div>
+            <label for="status">O passageiro está presente?</label>
+            <input id="status" name="status" type="checkbox" style="margin-bottom: 20px">
+        </div>
+        <div class="form-buttons" style="margin-top: 20px;">
+            <input class="button" type="submit" value="Voltar">
+            <a href="{% url 'delete_passageiro' passageiro.id %}" class="button">Excluir</a>
+        </div>
+    </form>
 </div>
 {% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>GoCheck - Vincular Passageiro</title>
+{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2>Você deseja vincular {{ passageiro.nomefull }}, de documento {{ passageiro.documento }}, à {{ viagem.nome }}?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-buttons">
+            <button type="submit">Sim</button>
+            <a href="{% url 'listar_viagens' %}" class="button">Não</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

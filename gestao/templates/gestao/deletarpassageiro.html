@@ -6,11 +6,11 @@
 
 {% block content %}
 <div class="form-card">
-    <h2>Você tem certeza que quer deletar {{ passageiro.nome }}?</h2>
+    <h2>Você tem certeza que quer desvincular {{ passageiro.passageiro.nome }} de {{ viagem.nome }}?</h2>
     <form method="POST">
         {% csrf_token %}
         <div class="form-buttons">
-            <input class="button" type="submit">
+            <input class="button" type="submit" value="Sim">
             <a  class="button buttonvolta">Não</a>
         </div>
     </form>

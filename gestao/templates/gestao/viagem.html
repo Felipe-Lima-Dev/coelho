@@ -25,10 +25,10 @@
         <tbody>
             {% for passageiro in passageiros %}
             <tr>
-                <td>{{ passageiro.nome }}</td>
-                <td>{{ passageiro.documento }}</td>
-                <td>{{ passageiro.telefone }}</td>
-                <td>{{ passageiro.telefone_emergencia }}</td>
+                <td>{{ passageiro.passageiro.nomefull }}</td>
+                <td>{{ passageiro.passageiro.documento }}</td>
+                <td>{{ passageiro.passageiro.telefone }}</td>
+                <td>{{ passageiro.passageiro.telefone_emergencia }}</td>
                 <td>
                     {% if passageiro.presente == 'on' %}
                         <p class="pre">Presente</p>
