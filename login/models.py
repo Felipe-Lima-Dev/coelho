@@ -9,9 +9,6 @@ class Passageiro(models.Model):
     data_nascimento = models.DateField()
     nome_emergencia = models.CharField(max_length=150)
     telefone_emergencia = models.CharField(max_length=20)
-    
-    # Campo para o Status/Presença
-    presente = models.CharField(default='off')
 
     # Relação Pai-Filho com PROTECT
     # viagem = models.ForeignKey(Viagem, on_delete=models.PROTECT, related_name='passageiros')

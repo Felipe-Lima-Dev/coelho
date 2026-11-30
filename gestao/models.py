@@ -1,4 +1,5 @@
 from django.db import models
+from login.models import Passageiro
 
 class Viagem(models.Model):
     # Campos do 'novaviagem.html'
@@ -7,24 +8,16 @@ class Viagem(models.Model):
     cidade_inicio = models.CharField(max_length=100)
     cidade_termino = models.CharField(max_length=100)
     data_inicio = models.DateField()
-    data_termino = models.DateField()
     horario_saida = models.TimeField()
-    horario_chegada = models.TimeField()
 
     def __str__(self):
         return self.nome
 
 
-class Passageiro(models.Model):
+class PassageiroViagem(models.Model):
     # Campos do 'novopassageiro.html'
-    nome = models.CharField(max_length=150)
-    documento = models.CharField(max_length=20)
-    nacionalidade = models.CharField(max_length=50)
-    telefone = models.CharField(max_length=20)
-    data_nascimento = models.DateField()
-    nome_emergencia = models.CharField(max_length=150)
-    telefone_emergencia = models.CharField(max_length=20)
-    
+    passageiro = models.ForeignKey(Passageiro, on_delete=models.PROTECT, related_name='passageiros')
+
     # Campo para o Status/Presença
     presente = models.CharField(default='off')
 

@@ -19,15 +19,12 @@
                 <ul>
                     {% if user.is_authenticated %}
                         <li><a href="{% url 'listar_viagens' %}">Início</a></li>
-                        <li><a href="{% url 'cadastrar_viagem' %}">Cadastrar Viagem</a></li>
-                        <li><a href="{% url 'logout' %}">Sair</a></li>
+                        <li><a href="{% url 'nova_viagem' %}">Nova Viagem</a></li>
+                        <li><a href="{% url 'sair' %}">Sair</a></li>
                     {% else %}
-                        <li><a href="{% url 'login' %}">Login</a></li>
-                        <li><a href="{% url 'cadastrar_usuario' %}">Cadastrar Usuário</a></li>
+                        <li><a href="{% url 'entrar' %}">Login</a></li>
+                        <li><a href="{% url 'cadastro' %}">Cadastrar Usuário</a></li>
                     {% endif %}
-
-
-                    <li><a href="{% url 'listar_viagens' %}">Início</a></li>
                 </ul>
             </div>
         </nav>

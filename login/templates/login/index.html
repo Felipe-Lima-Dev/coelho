@@ -13,7 +13,7 @@
     <main class="login">
         <div class="card-log">
             <h2>Entre em sua conta</h2>
-            <form action="{% url "login" %}" method="POST">
+            <form action="{% url "entrar" %}" method="POST">
             {% csrf_token %}
                 <div class="log-field">
                     <label for="user">Digite o nome de usuário</label>
@@ -26,7 +26,7 @@
                 </div>
                 <div class="button-log">
                     <button type="submit">Entrar</button>
-                    <a href="{% url 'signin' %}" class="button">Cadastrar</a>
+                    <a href="{% url 'cadastro' %}" class="button">Cadastrar</a>
                 </div>
             </form>
         </div>

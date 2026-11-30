@@ -1,20 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Viagem, Passageiro
-from django.contrib.auth.forms import UserCreationForm
+from .models import Viagem, PassageiroViagem
+from login.models import Passageiro
+from django.contrib.auth.decorators import login_required
 
-
-def register(request):
-    form = UserCreationForm
-
-# Login
-def login_view(request):
-    if request.method == 'POST':
-        # Futuramente podes adicionar autenticação real aqui.
-        # Por enquanto, redireciona para a lista de viagens após submeter.
-        return redirect('listar_viagens')
-    return render(request, 'gestao/index.html')
 
 # Listagem das viagens
+@login_required(login_url='entrar')
 def listar_viagens(request):
     viagens = Viagem.objects.all()
     context = {'viagens': viagens}
@@ -22,6 +13,7 @@ def listar_viagens(request):
 
 
 # Cadastro de viagem
+@login_required(login_url='entrar')
 def nova_viagem(request):
     if request.method == 'POST':
         nome = request.POST.get('nome')
@@ -29,9 +21,7 @@ def nova_viagem(request):
         cidade_inicio = request.POST.get('cidade_inicio')
         cidade_termino = request.POST.get('cidade_termino')
         data_inicio = request.POST.get('data_inicio')
-        data_termino = request.POST.get('data_termino')
         horario_saida = request.POST.get('horario_saida')
-        horario_chegada = request.POST.get('horario_chegada')
         
         Viagem.objects.create(
             nome = nome,
@@ -39,9 +29,7 @@ def nova_viagem(request):
             cidade_inicio = cidade_inicio,
             cidade_termino = cidade_termino,
             data_inicio = data_inicio,
-            data_termino = data_termino,
             horario_saida = horario_saida,
-            horario_chegada = horario_chegada
         )
         return redirect('listar_viagens')
         
@@ -49,9 +37,10 @@ def nova_viagem(request):
 
 
 # Tabela de passageiros
+@login_required(login_url='entrar')
 def detalhes_viagem(request, viagem_id):
     viagem = get_object_or_404(Viagem, id=viagem_id)
-    passageiros = Passageiro.objects.filter(viagem=viagem)
+    passageiros = PassageiroViagem.objects.filter(viagem=viagem)
     
     context = {
         'viagem': viagem,
@@ -60,12 +49,14 @@ def detalhes_viagem(request, viagem_id):
     return render(request, 'gestao/viagem.html', context)
 
 # Detalhes da viagem
+@login_required(login_url='entrar')
 def infos_viagem(request, viagem_id):
     viagem = get_object_or_404(Viagem, id=viagem_id)
     context = {'viagem': viagem}
     return render(request, 'gestao/detalhesviagem.html', context)
 
 # Editar viagem
+@login_required(login_url='entrar')
 def editar_viagem(request, viagem_id):
     viagem = get_object_or_404(Viagem, id=viagem_id)
     context = {'viagem': viagem}
@@ -75,9 +66,7 @@ def editar_viagem(request, viagem_id):
         cidade_inicio = request.POST.get('cidade_inicio')
         cidade_termino = request.POST.get('cidade_termino')
         data_inicio = request.POST.get('data_inicio')
-        data_termino = request.POST.get('data_termino')
         horario_saida = request.POST.get('horario_saida')
-        horario_chegada = request.POST.get('horario_chegada')
         
         Viagem.objects.update(
             nome = nome,
@@ -85,15 +74,14 @@ def editar_viagem(request, viagem_id):
             cidade_inicio = cidade_inicio,
             cidade_termino = cidade_termino,
             data_inicio = data_inicio,
-            data_termino = data_termino,
             horario_saida = horario_saida,
-            horario_chegada = horario_chegada
         )
         return redirect('listar_viagens')
         
     return render(request, 'gestao/novaviagem.html', context)
 
 # Deletar viagem
+@login_required(login_url='entrar')
 def delete_viagem(request, viagem_id):
     viagem = get_object_or_404(Viagem, id=viagem_id)
     if request.method == 'POST':
@@ -103,47 +91,39 @@ def delete_viagem(request, viagem_id):
     return render(request, 'gestao/deletarviagem.html', context)
 
 # Cadastro de passageiro
+@login_required(login_url='entrar')
 def novo_passageiro(request, viagem_id):
     viagem = get_object_or_404(Viagem, id=viagem_id)
-    
-    if request.method == 'POST':
-        nome = request.POST.get('nome')
-        documento = request.POST.get('documento')
-        nacionalidade = request.POST.get('nacionalidade')
-        telefone = request.POST.get('telefone')
-        data_nascimento = request.POST.get('data_nascimento')
-        nome_emergencia = request.POST.get('nome_emergencia')
-        telefone_emergencia = request.POST.get('telefone_emergencia')
-        presente = request.POST.get('presente')
-        if presente == None:
-            presente = 'off'
-        
-        Passageiro.objects.create(
-            viagem = viagem,
-            nome = nome,
-            documento = documento,
-            nacionalidade = nacionalidade,
-            telefone = telefone,
-            data_nascimento = data_nascimento,
-            nome_emergencia = nome_emergencia,
-            telefone_emergencia = telefone_emergencia,
-            presente = presente
-        )
-        return redirect('detalhes_viagem', viagem_id=viagem.id)
-        
-    context = {'viagem': viagem}
+    passageiros = Passageiro.objects.all()
+    context = {
+        'viagem': viagem,
+        'passageiros': passageiros
+    }
     return render(request, 'gestao/novopassageiro.html', context)
 
+# Vinculo de passageiro
+@login_required(login_url='entrar')
+def vinculo_passageiro(viagem_id, passageiro_id):
+    viagem = get_object_or_404(Viagem, id=viagem_id)
+    passageiro = get_object_or_404(Passageiro, id=passageiro_id)
+    
+    PassageiroViagem.objects.create(
+        viagem = viagem,
+        passageiro = passageiro
+    )
+    return redirect('detalhes_viagem', viagem_id=viagem.id)
 
 # Detalhes do passageiro
+@login_required(login_url='entrar')
 def detalhes_passageiro(request, passageiro_id):
-    passageiro = get_object_or_404(Passageiro, id=passageiro_id)
+    passageiro = get_object_or_404(PassageiroViagem, id=passageiro_id)
     context = {'passageiro': passageiro}
     return render(request, 'gestao/detalhespassageiro.html', context)
 
 # Editar passageiro
+@login_required(login_url='entrar')
 def editar_passageiro(request, passageiro_id):
-    passageiro = get_object_or_404(Passageiro, id=passageiro_id)
+    passageiro = get_object_or_404(PassageiroViagem, id=passageiro_id)
     context = {'passageiro': passageiro}
     
     if request.method == 'POST':
@@ -158,7 +138,7 @@ def editar_passageiro(request, passageiro_id):
         if presente == None:
             presente = 'off'
         
-        Passageiro.objects.update(
+        PassageiroViagem.objects.update(
             nome = nome,
             documento = documento,
             nacionalidade = nacionalidade,
@@ -173,8 +153,9 @@ def editar_passageiro(request, passageiro_id):
     return render(request, 'gestao/editarpassageiro.html', context)
 
 # Deletar passageiro
+@login_required(login_url='entrar')
 def delete_passageiro(request, passageiro_id):
-    passageiro = get_object_or_404(Passageiro, id=passageiro_id)
+    passageiro = get_object_or_404(PassageiroViagem, id=passageiro_id)
     if request.method == 'POST':
         passageiro.delete()
         return redirect('listar_viagens')

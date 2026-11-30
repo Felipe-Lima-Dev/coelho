@@ -12,10 +12,10 @@
 <body>
     <div class="form-card">
         <h2>Criar usuário</h2>
-        <form action="{% url "signin" %}" method="POST">
+        <form action="{% url "cadastro" %}" method="POST">
             {% csrf_token %}
             <div class="form-field">
-                    <label for="namefull">Digite o seu nome completo</label>
+                    <label for="namefull">Digite o seu nome completo/nome social</label>
                     <input id="namefull" name="nomefull" type="text" required>
                 </div>
             <div class="form-2parts">
@@ -74,7 +74,7 @@
                 </div>
             </div>
             <button type="submit">Cadastrar Usuário</button>
-            <a href="{% url 'login' %}" class="button">Cancelar</a>
+            <a href="{% url 'entrar' %}" class="button">Cancelar</a>
         </form>
     </div>
 </body>
