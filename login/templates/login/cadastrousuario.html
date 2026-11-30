@@ -12,36 +12,47 @@
 <body>
     <div class="form-card">
         <h2>Criar usuário</h2>
-        <form method="POST">
+        <form action="{% url "signin" %}" method="POST">
             {% csrf_token %}
             <div class="form-field">
-                <label for="name">Digite o seu nome completo</label>
-                <input id="name" name="nome" type="text" placeholder="Nome completo" required>
+                    <label for="namefull">Digite o seu nome completo</label>
+                    <input id="namefull" name="nomefull" type="text" required>
+                </div>
+            <div class="form-2parts">
+                <div class="form-field">
+                    <label for="name">Crie um nome de usuário</label>
+                    {{user_form.username}}
+                    {{user_form.username.errors}}
+                </div>
+                <div class="form-field">
+                <label for="name">Digite o seu email</label>
+                <input id="email" name="email" type="email" required>
+            </div>
             </div>
             <div class="form-2parts">
                 <div class="form-field">
                     <label for="id">Digite o seu documento de identificação (CPF se for brasileiro)</label>
-                    <input id="id" name="documento" type="text" placeholder="Documento de identificação" required>
+                    <input id="id" name="documento" type="text" required>
                 </div>
                 <div class="form-field">
                     <label for="nacao">Digite sua nacionalidade</label>
-                    <input id="nacao" name="nacionalidade" type="text" placeholder="País" required>
+                    <input id="nacao" name="nacionalidade" type="text" required>
                 </div>
             </div>
             <div class="form-2parts">
                 <div class="form-field">
-                    <label for="cellcont">Digite seu telefone de contato</label>
-                    <input id="cellcont" name="telefone" type="text" placeholder="Ex: (00)00000-0000" required>
-                </div>
-                <div class="form-field">
                     <label for="born">Digite sua data de nascimento</label>
                     <input id="born" name="data_nascimento" type="date" required>
+                </div>
+                <div class="form-field">
+                    <label for="cellcont">Digite seu telefone de contato</label>
+                    <input id="cellcont" name="telefone" type="text" placeholder="Ex: (00)00000-0000" required>
                 </div>
             </div>
             <div class="form-2parts">
                 <div class="form-field">
                     <label for="nameeme">Digite o nome do contato de emergência</label>
-                    <input id="nameeme" name="nome_emergencia" type="text" placeholder="Nome do contato de emergência" required>
+                    <input id="nameeme" name="nome_emergencia" type="text" required>
                 </div>
                 <div class="form-field">
                     <label for="celleme">Digite o contato de emergência</label>
@@ -49,18 +60,20 @@
                 </div>
             </div>
             <div class="form-2parts">
-                <div class="form-field">
+                <div class="form-field" >
                     <label for="senha">Crie uma senha</label>
-                    <input id="senha" name="senha" type="password" placeholder="Senha" required>
+                    {{user_form.password1}}
                     <label for="mostrasenha">Mostrar senha <input id="mostrasenha" name="mostrasenha" type="checkbox" style="margin-bottom: 20px"></label>
+                    {{user_form.password1.errors}}
+                    {{user_form.password2.errors}}
                 </div>
                 <div class="form-field">
                     <label for="confsenha">Confirme sua senha</label>
-                    <input id="confsenha" name="confirmar_senha" type="password" placeholder="Confirme sua senha" required>
+                    {{user_form.password2}}
                     <label for="mostraconfsenha">Mostrar senha <input id="mostraconfsenha" name="mostraconfsenha" type="checkbox" style="margin-bottom: 20px"></label>
                 </div>
             </div>
-            <button type="submit">Cadastrar Passageiro</button>
+            <button type="submit">Cadastrar Usuário</button>
             <a href="{% url 'login' %}" class="button">Cancelar</a>
         </form>
     </div>

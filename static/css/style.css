@@ -115,6 +115,9 @@ input, textarea {
         font-size: 0.95rem;
         font-family: inherit;
     }
+    li {
+        color: #dc143c;
+    }
 }
 .form-2parts {
     display: grid;
