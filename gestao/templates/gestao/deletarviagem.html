@@ -11,8 +11,8 @@
     <form method="POST">
         {% csrf_token %}
         <div class="form-buttons">
-            <input class="button" type="submit">
-            <a  class="button buttonvolta">Não</a>
+            <input class="button" type="submit" value="Sim">
+            <a href="{% url 'listar_viagens' %}" class="button buttonvolta">Não</a>
         </div>
     </form>
 </div>
